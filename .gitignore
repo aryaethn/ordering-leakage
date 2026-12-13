@@ -1,7 +1,6 @@
 data/
-results/*/candidates.csv
-results/*/fullness.csv
-results/*/reference_fee.csv
+results/
 __pycache__/
 *.pyc
 .DS_Store
+.lake/
