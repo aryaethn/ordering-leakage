@@ -193,7 +193,7 @@ def build_candidates(blocks: pd.DataFrame, meta: pd.DataFrame, mempool: pd.DataF
     This is the step where a reader will push hardest, and rightly: a transaction
     absent from our mempool feed is not necessarily absent from the builder's view,
     and private order flow never appears in a public feed at all. Both directions of
-    that error are discussed in the measurement design file. Do not present the
+    that error are possible. Do not present the
     candidate set as the builder's true choice set.
     """
     meta = meta.sort_values("block_number").reset_index(drop=True)

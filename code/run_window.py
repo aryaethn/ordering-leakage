@@ -61,7 +61,7 @@ def load_window(days: list[str], with_mempool: bool = True,
     # Blockchair writes hashes as bare hex, the mempool dumpster as 0x-hex. Any
     # join on tx_hash must normalise both sides, or nothing matches (this bug
     # silently disabled the position channel of the swap adversary until
-    # 26 Oct 2026; see 04-decisions.md D-053).
+    # 26 Oct 2026).
     blocks["tx_hash"] = norm_hash(blocks["tx_hash"])
     if only_blocks is not None:
         blocks = blocks[blocks["block_number"].isin(only_blocks)].reset_index(drop=True)
@@ -235,7 +235,8 @@ def stratified_delta_simple(cands: pd.DataFrame, reference: pd.Series,
 def swap_adversary(cands: pd.DataFrame, pos_map: dict, reference: dict,
                    position_col_missing_ok: bool, selection: str,
                    rng: np.random.Generator, n_trials: int = 200_000) -> PairStats:
-    """Explicit swap adversary. See the design file for the decision rule.
+    """Explicit swap adversary: if exactly one transaction was included, guess it paid
+    more; if both were included, guess the earlier one paid more; otherwise flip a coin.
 
     Everything is precomputed into plain numpy arrays per block, because indexing
     a pandas frame inside the trial loop is two orders of magnitude slower and

@@ -1,7 +1,7 @@
 """
 inclusion_null.py
 
-Adds the control the swap-adversary row was missing (WPPT 2026 review 8A).
+Adds the control the swap-adversary row was missing: a fee-blind inclusion null.
 
 The existing "null control" for the swap adversary permutes the ORDER inside each
 block and leaves the INCLUDED SET untouched. The swap adversary decides mostly
