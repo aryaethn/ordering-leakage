@@ -31,15 +31,16 @@ holds as stated, in some cases under weaker hypotheses than the paper assumes (s
 | Lean | 4.36.0 (`leanprover/lean4:v4.36.0`, commit 611c117bfaf7) |
 | Mathlib | `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (tag `v4.36.0`) |
 | Build | `cd code/lean && lake exe cache get && lake build` (library `OLR`, files listed in `OLR.lean`); then `lake env lean Axioms.lean` for the axioms |
-| Build time | About 60 s wall-clock for the four files with Mathlib already built (Stat about 20 s, Priority about 10 s, Frontier about 25 to 35 s, Option about 15 s). From an empty directory, including the Mathlib clone and cache download, about 5 min. |
+| Build time | About 60 s wall-clock for the four files with Mathlib already built (Stat about 20 s, Priority about 10 s, Frontier about 25 to 35 s, Option about 15 s). From a fresh clone, including the Mathlib clone and cache download, 3 to 5 min. |
 
 Only targeted Mathlib imports are used; a full `import Mathlib` is avoided because it is slow.
 
-Verification of the build from scratch (13 Dec 2026): the project files were copied to an empty
-directory without `.lake`, and `lake exe cache get && lake build` was run with network access. Lake
-cloned Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, as pinned in `lake-manifest.json`, the
-cache was fetched, and all 3596 build jobs completed without errors. `lake env lean Axioms.lean` on
-that build gives output identical to `AXIOMS.txt`. `.gitignore` excludes `.lake/`.
+Verification of the build from scratch (13 Dec 2026): the repository was cloned from GitHub (commit
+`f14271e`) into an empty directory, and `lake exe cache get && lake build` was run in `code/lean` with
+network access. Lake cloned Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, as pinned in
+`lake-manifest.json`, the cache was fetched, and all 3596 build jobs completed without errors.
+`lake env lean Axioms.lean` on that build gives output identical to `AXIOMS.txt`. `.gitignore`
+excludes `.lake/`.
 
 Naming conventions. `ulot j k` is the uniform lottery `u^{(j)}_k` over the top `j+1` ranks (0-indexed
 throughout: rank `0` is the highest fee, and the paper's index `j` is `j.val + 1`). `decr p` is the

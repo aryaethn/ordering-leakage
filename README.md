@@ -72,7 +72,7 @@ Lean 4.36.0 with Mathlib `fc4f59e` (tag `v4.36.0`). No `sorry` and no added axio
 
 ```bash
 cd code/lean
-lake exe cache get && lake build      # about 5 minutes from scratch
+lake exe cache get && lake build      # 3 to 5 minutes from a fresh clone
 lake env lean Axioms.lean             # prints the axioms of every main theorem
 ```
 
